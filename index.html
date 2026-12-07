@@ -179,6 +179,9 @@ html,body{width:100%;background:#111;overscroll-behavior:none;font-family:"Hirag
 .badge{font-size:calc(10px*var(--u));padding:calc(1px*var(--u)) calc(6px*var(--u));border-radius:calc(10px*var(--u))}
 .badge.phys{background:#d96a12}.badge.mag{background:#7a4ddb}.badge.pas{background:#2f7fd1}.badge.gen{background:#5a6270}.badge.job{background:#c9a21a;color:#000}.rnote{font-size:calc(11px*var(--u));color:#ffb0a0;opacity:.9;margin-top:calc(4px*var(--u));text-align:center}#retireBtn.warn{background:#b8453a;color:#fff}#retireBtn small{display:block;font-size:.7em;font-weight:normal;opacity:.9;margin-top:2px}.ztabs{flex-wrap:nowrap;gap:calc(4px*var(--u))}.ztabs .chip{flex:1;padding:calc(6px*var(--u)) 0;font-size:calc(12px*var(--u));white-space:nowrap;text-align:center}.wep{color:#f0dcc4;line-height:1.55}.gotop{margin:0 0 calc(10px*var(--u));display:flex;flex-direction:column;align-items:center;line-height:1.2}.gotop small{font-size:.55em;opacity:.85;font-weight:normal;margin-top:2px}.badge.train{background:#d0503a;color:#fff;font-weight:bold}.badge.fuse{background:linear-gradient(90deg,#3ac8ff,#a85aff);color:#fff;font-weight:bold}.badge.evo{background:linear-gradient(90deg,#ffb020,#ff5ac8);color:#fff;font-weight:bold}
 .lvl{font-size:calc(11px*var(--u));color:#ffe14a;margin-left:auto}
+#result{justify-content:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+#result>:first-child{margin-top:auto}#result>:last-child{margin-bottom:auto}
+.rnew .ni{display:inline-block;margin:0 calc(5px*var(--u))}
 #rbody{margin-top:calc(14px*var(--u));font-size:calc(15px*var(--u));line-height:2;text-align:center}
 #rbody b{color:#ffe14a;font-size:calc(18px*var(--u))}
 .rw{font-size:calc(11px*var(--u));line-height:1.6;margin-top:calc(6px*var(--u));opacity:.9}
@@ -2067,12 +2070,13 @@ const UI = {
     const m = Math.floor(r.t / 60), s = String(Math.floor(r.t % 60)).padStart(2, '0');
     $('rbody').innerHTML = `<div class="rstage">${r.stage}</div><div>生存時間　<b>${m}:${s}</b>　たおした数　<b>${r.kills}</b></div><div>レベル　<b>${r.lv}</b>　ジョブ　<b>${r.job}</b></div><div class="rw">${r.weapons}</div>`
       + `<div class="rcoin">🪙 <b>+${r.earned}</b><small>（拾った ${r.coins}＋ボーナス ${r.bonus}）</small></div>`
-      + (r.news.length ? `<div class="rnew">🔓 新しく解放！<br>${r.news.join('<br>')}</div>` : '')
+      + (r.news.length ? `<div class="rnew">🔓 新しく解放！<br>${r.news.map(n => `<span class="ni">${n}</span>`).join('')}</div>` : '')
       + (r.hint ? `<div class="rhint">${r.hint}<br><small>（これからは、旅の途中で青く光る紙が見つかることがあります）</small></div>` : '');
     $('result').classList.remove('hide');
   },
 };
 
+window.__UI = UI; // テスト用
 // ===== 拠点（出撃・デッキ・強化） =====
 window.Home = null;
 const Home = {
